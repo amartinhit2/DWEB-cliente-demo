@@ -53,7 +53,7 @@ body { margin: 0; }
   font-size: 1.75rem;
 }
 .nombre-festival { font-size: 1.25rem; font-weight: 700; }
-h1 { font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.1; margin: 16px 0; }
+h1 { font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.1; margin: 16px 0; color: red }
 .introduccion { font-size: 1.15rem; }
 
 
@@ -81,11 +81,12 @@ footer {
   z-index: 10;
   display: grid;
   place-items: center;
-  background-color: #f5f3eb;
+  background-color: #215B45;
   border-top: 1px solid #b5c2b4;
   padding: 8px 16px;
   text-align: center;
   font-size: 0.85rem;
+  color: white;
 }
 
 

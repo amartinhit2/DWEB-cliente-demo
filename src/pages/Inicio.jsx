@@ -11,7 +11,7 @@ export default function Inicio() {
       </section>
 
       <section aria-labelledby="objetivo">
-        <h2 id="objetivo">Paso 1 · Nuestro primer componente</h2>
+        <h2 id="objetivo">Paso 1 · Alejandro Martinez</h2>
         <p>
           React es una biblioteca de JavaScript para crear interfaces mediante
           componentes. El contenido de Inicio está en <code>Inicio.jsx</code>: una función
