@@ -4,6 +4,7 @@ import Eventos from './pages/Eventos.jsx';
 import Cartel from './pages/Cartel.jsx';
 import Agenda from './pages/Agenda.jsx'
 import DetalleGrupo from './pages/DetalleGrupo.jsx';
+import Escenarios from './pages/Escenarios.jsx';
 
 // Un componente es una función que devuelve una descripción de la interfaz.
 // Su nombre empieza por mayúscula para que React lo reconozca como componente.
@@ -23,9 +24,7 @@ function App({ datosPagina }) {
 
       pagina = <Inicio 
       grupos={datosPagina.grupos}
-      actuaciones={datosPagina.agenda.actuaciones}
-      fechas={datosPagina.agenda.fechas}
-      escenarios={datosPagina.agenda.escenarios}
+      agenda={datosPagina.agenda}
       />;
       break;
 
@@ -43,27 +42,31 @@ function App({ datosPagina }) {
 
    case '/cartel':
 
-     pagina = <Cartel grupos={datosPagina.grupos} 
-     actuaciones={datosPagina.agenda.actuaciones}/>;
+     pagina = <Cartel grupos={datosPagina.grupos} />;
 
      break;
 
-    case '/agenda':
+  case '/agenda':
 
-      pagina = <Agenda
-      actuaciones={datosPagina.agenda.actuaciones}
-      fechas={datosPagina.agenda.fechas}
-      escenarios={datosPagina.agenda.escenarios}
-       />;
+    pagina = <Agenda
+    actuaciones={datosPagina.agenda.actuaciones}
+    fechas={datosPagina.agenda.fechas}
+    escenarios={datosPagina.agenda.escenarios}
+      />;
+
+    break;
+
+    case '/detalle':
+
+      pagina = <DetalleGrupo grupo={datosPagina.grupo} 
+      actuaciones={datosPagina.agenda.actuaciones}/>;
 
       break;
 
-      case '/detalle':
+    case '/escenarios':
+      pagina = <Escenarios agenda={datosPagina.agenda}/>;
 
-        pagina = <DetalleGrupo grupo={datosPagina.grupo} />;
-
-        break;
-
+      break;
     default:
 
       ruta = '/';
@@ -91,6 +94,8 @@ function App({ datosPagina }) {
           <a href="/cartel" className={ruta === '/cartel' ? 'activo' : ''}>Cartel</a>
 
           <a href="/agenda" className={ruta === '/agenda' ? 'activo' : ''}>Agenda</a>
+          <a href="/escenarios" className={ruta === '/escenarios' ? 'activo' : ''}>Escenarios</a>
+
         </nav>
       </header>
 

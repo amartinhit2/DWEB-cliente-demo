@@ -1,3 +1,5 @@
+import { act } from "react";
+
 export function crearFilasGrupos(grupos) {
 
   const filas = [];
@@ -99,5 +101,42 @@ export function crearFilasActuaciones(actuaciones) {
 }
 
 export function crearFilasActuacionesGrupo(actuaciones, grupoId) {
+  const filas = [];
 
+  for (const actuacion of actuaciones) {
+    if (actuacion.grupoId === grupoId){
+      filas.push(
+        <li className="fila-agenda">
+          <p>{actuacion.fecha} {actuacion.hora} </p>
+        </li> 
+    )
+    }
+  }
+
+  return filas;
+  
+}
+
+export function crearBloqueEscenarios(agenda) {
+  const bloques = [];
+ 
+  for (const escenario of agenda.escenarios) {
+    const filas = [];
+ 
+    for (const actuacion of agenda.actuaciones) {
+      if (actuacion.escenario === escenario.nombre) {
+        filas.push(<li key={actuacion.id}>{actuacion.grupo}</li>);
+      }
+    }
+ 
+    bloques.push(
+      <section key={escenario.nombre} className="tarjeta-js">
+        <h2>{escenario.nombre}</h2>
+        <p>{filas.length} actuaciones</p>
+        <ul className="lista-festival">{filas}</ul>
+      </section>
+    );
+  }
+ 
+  return bloques;
 }

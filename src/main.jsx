@@ -41,8 +41,9 @@ if (window.location.pathname === '/detalle') {
   };
 }
 
-if (window.location.pathname === '/agenda') {
+if (window.location.pathname === '/agenda' | window.location.pathname === '/escenarios') {
     datosPagina.agenda = await apiFestival.listarAgenda();}
+
 
 root.render(
 
